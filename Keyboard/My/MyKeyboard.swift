@@ -134,16 +134,31 @@ private extension MyKeyboard {
         result.configuration.edgeInsets.trailing += AlphabeticLayoutMetrics.horizontalKeyboardInset
 
         if result.itemRows.indices.contains(AlphabeticLayoutMetrics.serviceRowIndex) {
+            let serviceRow = result.itemRows[AlphabeticLayoutMetrics.serviceRowIndex]
+            let webInputIndices = webInputItemIndices(in: serviceRow)
+
             // KeyboardKit располагает служебный ряд немного выше системного и делает
             // его на 15 физических пикселей ниже по высоте. Несимметричная поправка
             // внутренних отступов одновременно сдвигает ряд вниз на нужные 10 пикселей
             // сверху и увеличивает клавиши до системной нижней границы ещё на 15 пикселей.
-            result.itemRows[AlphabeticLayoutMetrics.serviceRowIndex] = result.itemRows[
-                AlphabeticLayoutMetrics.serviceRowIndex
-            ].map { item in
-                var item = item
+            result.itemRows[AlphabeticLayoutMetrics.serviceRowIndex] = serviceRow.enumerated().map {
+                itemIndex, sourceItem in
+                var item = sourceItem
                 item.edgeInsets.top += AlphabeticLayoutMetrics.serviceRowTopInsetIncrease
                 item.edgeInsets.bottom -= AlphabeticLayoutMetrics.serviceRowBottomInsetDecrease
+
+                // В полях URL и веб-поиска KeyboardKit задаёт точке ширину `.input`.
+                // После замены ширины ингушских букв на явные доли библиотека больше
+                // не может корректно вычислить этот служебный размер: точка растягивается,
+                // а пробелу `.available` почти не остаётся места. Поэтому точке задаётся
+                // та же явная доля, что и одной буквенной клавише ингушского ряда.
+                if !isKeyboardLatin, let webInputIndices {
+                    if itemIndex == webInputIndices.space {
+                        item.size.width = .available
+                    } else if itemIndex == webInputIndices.urlDomain {
+                        item.size.width = AlphabeticLayoutMetrics.itemWidth
+                    }
+                }
 
                 return item
             }
@@ -331,6 +346,24 @@ private extension MyKeyboard {
         }
 
         return IngushCalloutActionProvider().calloutActions(for: action)
+    }
+
+    /// Находит пробел и клавишу домена в служебном ряду веб-ввода.
+    ///
+    /// - Parameter row: Служебный ряд раскладки iPhone.
+    /// - Returns: Индексы клавиш либо `nil` для обычного служебного ряда.
+    func webInputItemIndices(
+        in row: KeyboardLayoutItemRow
+    ) -> (space: Int, urlDomain: Int)? {
+        guard let spaceIndex = row.firstIndex(where: { $0.action == .space }),
+              let urlDomainIndex = row.firstIndex(where: { $0.action == .urlDomain }) else {
+            return nil
+        }
+
+        return (
+            space: spaceIndex,
+            urlDomain: urlDomainIndex
+        )
     }
 }
 
