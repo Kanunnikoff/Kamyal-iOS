@@ -57,6 +57,8 @@
 		0C100001300E100100C0D3E1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C200001300E100100C0D3E1 /* AppDelegate.swift */; };
 		0C100002300E100100C0D3E1 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 0C500001300E100100C0D3E1 /* FirebaseAnalytics */; };
 		0C100003300E100100C0D3E1 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 0C500002300E100100C0D3E1 /* FirebaseCrashlytics */; };
+		0D10000130EF000100C0D3E1 /* NotoSans-wdth-wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D20000130EF000100C0D3E1 /* NotoSans-wdth-wght.ttf */; };
+		0D10000230EF000100C0D3E1 /* NotoSans-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0D20000230EF000100C0D3E1 /* NotoSans-OFL.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -142,6 +144,8 @@
 		0B20000C2F17000200C0D3E1 /* RequestReviewViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestReviewViewModifier.swift; sourceTree = "<group>"; };
 		0B20000D2F17000300C0D3E1 /* AlphabetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetView.swift; sourceTree = "<group>"; };
 		0C200001300E100100C0D3E1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		0D20000130EF000100C0D3E1 /* NotoSans-wdth-wght.ttf */ = {isa = PBXFileReference; lastKnownFileType = file.ttf; path = "NotoSans-wdth-wght.ttf"; sourceTree = "<group>"; };
+		0D20000230EF000100C0D3E1 /* NotoSans-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "NotoSans-OFL.txt"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -196,6 +200,7 @@
 				0A3C773428E076A90031EB74 /* Kamyal.entitlements */,
 				0A26C47228D1106F004EEFCF /* Info.plist */,
 				0B20000A2F17000100C0D3E1 /* PrivacyInfo.xcprivacy */,
+				0D30000130EF000100C0D3E1 /* Resources */,
 				0A26C46928D10DE7004EEFCF /* Domain */,
 				0A26C45A28D10BB8004EEFCF /* Presentation */,
 				0A1241CF28796A3A00D71CE3 /* KamyalApp.swift */,
@@ -398,6 +403,23 @@
 			path = Alphabet;
 			sourceTree = "<group>";
 		};
+		0D30000130EF000100C0D3E1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0D30000230EF000100C0D3E1 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0D30000230EF000100C0D3E1 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				0D20000130EF000100C0D3E1 /* NotoSans-wdth-wght.ttf */,
+				0D20000230EF000100C0D3E1 /* NotoSans-OFL.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -512,6 +534,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				0B10000A2F17000100C0D3E1 /* PrivacyInfo.xcprivacy in Resources */,
+				0D10000230EF000100C0D3E1 /* NotoSans-OFL.txt in Resources */,
+				0D10000130EF000100C0D3E1 /* NotoSans-wdth-wght.ttf in Resources */,
 				0B1000082E25700100C0D3E1 /* Store.storekit in Resources */,
 				03F5C5B3300E0677006C83BA /* GoogleService-Info.plist in Resources */,
 				0A1241D728796A3C00D71CE3 /* Preview Assets.xcassets in Resources */,
@@ -754,7 +778,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Kamyal/Kamyal.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_ASSET_PATHS = "Kamyal/Preview\\ Content";
 				DEVELOPMENT_TEAM = 9FJ6F4TT5T;
 				ENABLE_PREVIEWS = YES;
@@ -771,7 +795,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -796,7 +820,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Kamyal/Kamyal.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_ASSET_PATHS = "Kamyal/Preview\\ Content";
 				DEVELOPMENT_TEAM = 9FJ6F4TT5T;
 				ENABLE_PREVIEWS = YES;
@@ -813,7 +837,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -836,7 +860,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = keyboard/keyboard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = 9FJ6F4TT5T;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = keyboard/Info.plist;
@@ -847,7 +871,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = software.kanunnikoff.Kamyal.Keyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -867,7 +891,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = keyboard/keyboard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = 9FJ6F4TT5T;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = keyboard/Info.plist;
@@ -878,7 +902,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = software.kanunnikoff.Kamyal.Keyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -897,12 +921,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = 9FJ6F4TT5T;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Stickers/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Къамаьл";
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = software.kanunnikoff.Kamyal.Stickers;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -920,12 +944,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = 9FJ6F4TT5T;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Stickers/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Къамаьл";
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = software.kanunnikoff.Kamyal.Stickers;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

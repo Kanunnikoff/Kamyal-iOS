@@ -21,6 +21,17 @@ struct AlphabetView: View {
         static let letterCardCornerRadius: CGFloat = 12
     }
 
+    /// Шрифты карточки покрывают редкие знаки исторической ингушской латиницы,
+    /// которых нет в системном шрифте iOS.
+    fileprivate enum Typography {
+
+        static let uppercaseFontName = "NotoSans-SemiBold"
+        static let lowercaseFontName = "NotoSans-Regular"
+        static let uppercaseFontSize: CGFloat = 22
+        static let lowercaseFontSize: CGFloat = 15
+        static let noteFontSize: CGFloat = 13
+    }
+
     @State private var selectedScript: AlphabetScript = .cyrillic
 
     private let gridColumns = [
@@ -62,7 +73,13 @@ struct AlphabetView: View {
                     }
 
                     Text(selectedScript.note)
-                        .font(.footnote)
+                        .font(
+                            .custom(
+                                Typography.lowercaseFontName,
+                                size: Typography.noteFontSize,
+                                relativeTo: .footnote
+                            )
+                        )
                         .foregroundStyle(.secondary)
 
                     Link(destination: AlphabetData.sourceURL) {
@@ -87,10 +104,22 @@ private struct AlphabetLetterView: View {
     var body: some View {
         VStack(spacing: 2) {
             Text(letter.uppercase)
-                .font(.title2.weight(.semibold))
+                .font(
+                    .custom(
+                        AlphabetView.Typography.uppercaseFontName,
+                        size: AlphabetView.Typography.uppercaseFontSize,
+                        relativeTo: .title2
+                    )
+                )
 
             Text(letter.lowercase)
-                .font(.subheadline)
+                .font(
+                    .custom(
+                        AlphabetView.Typography.lowercaseFontName,
+                        size: AlphabetView.Typography.lowercaseFontSize,
+                        relativeTo: .subheadline
+                    )
+                )
                 .foregroundStyle(.secondary)
         }
         .minimumScaleFactor(0.75)

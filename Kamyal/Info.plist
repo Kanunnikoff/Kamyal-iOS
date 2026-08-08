@@ -4,5 +4,9 @@
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Микрофон может использоваться для голосового ввода текста.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>NotoSans-wdth-wght.ttf</string>
+	</array>
 </dict>
 </plist>
