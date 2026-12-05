@@ -115,7 +115,7 @@ private extension KeyboardViewController {
 
         setKeyboardCase(
             isEnabled
-                ? preferredKeyboardCase(for: state.keyboardContext.locale)
+                ? preferredKeyboardCase(for: textDocumentProxy, locale: state.keyboardContext.locale)
                 : .lowercased
         )
     }

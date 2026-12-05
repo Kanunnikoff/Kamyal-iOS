@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/KeyboardKit/KeyboardKit.git",
       "state" : {
-        "revision" : "569d56c35a47e667eff9c2240f5a1f8bc4beb0af",
-        "version" : "10.7.2"
+        "revision" : "fd7a231b58e1485b5226fc5b136bcd45d775fc21",
+        "version" : "10.9.7"
       }
     },
     {
@@ -114,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/LicenseKit/LicenseKit.git",
       "state" : {
-        "revision" : "f9bdcdc3472918c6da7566940a12936374f0faee",
-        "version" : "2.1.3"
+        "revision" : "7a4b1097c920aae3053c307741497568e43a2f66",
+        "version" : "2.2.4"
       }
     },
     {
