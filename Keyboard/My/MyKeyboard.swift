@@ -141,6 +141,22 @@ private extension MyKeyboard {
         result.configuration.edgeInsets.leading += AlphabeticLayoutMetrics.horizontalKeyboardInset
         result.configuration.edgeInsets.trailing += AlphabeticLayoutMetrics.horizontalKeyboardInset
 
+        if keyboardContext.keyboardType == .emojis, !result.itemRows.isEmpty {
+            // KeyboardKit берёт высоту панели эмодзи из рядов основной раскладки.
+            // Распределяем недостающую высоту между рядами только в её копии для эмодзи.
+            // Так все четыре ряда помещаются и на iPhone с клавиатурой высотой 216 пунктов.
+            let extraHeight = max(0, MyEmojiKeyboard.compactHeight - layout.totalHeight)
+            let rowIncrease = extraHeight / CGFloat(result.itemRows.count)
+
+            for rowIndex in result.itemRows.indices {
+                for itemIndex in result.itemRows[rowIndex].indices {
+                    result.itemRows[rowIndex][itemIndex].size.height += rowIncrease
+                }
+            }
+
+            return result
+        }
+
         if result.itemRows.indices.contains(AlphabeticLayoutMetrics.serviceRowIndex) {
             let serviceRow = result.itemRows[AlphabeticLayoutMetrics.serviceRowIndex]
             let webInputIndices = webInputItemIndices(in: serviceRow)
@@ -622,10 +638,24 @@ private struct MyKeyboardButtonContent<StandardContent: View>: View {
     }
 }
 
+private extension View {
+
+    /// В iOS 27 система размывает верхний ряд даже при горизонтальной прокрутке.
+    /// Над сеткой эмодзи нет панели, под которую должны уходить символы.
+    @ViewBuilder
+    func withoutEmojiGridTopBlur() -> some View {
+        if #available(iOS 26.0, *) {
+            scrollEdgeEffectHidden(true, for: .top)
+        } else {
+            self
+        }
+    }
+}
+
 /// Пользовательская панель эмодзи для компактной и полноразмерной клавиатуры.
 private struct MyEmojiKeyboard: View {
 
-    /// Геометрические параметры панели эмодзи на iPhone и плавающем iPad.
+    /// Размеры панели эмодзи на iPhone и плавающей клавиатуре iPad.
     private enum CompactMetrics {
 
         static let bottomBarHeight: CGFloat = 44
@@ -636,6 +666,8 @@ private struct MyEmojiKeyboard: View {
         static let horizontalPadding: CGFloat = 6
         static let rowCount = 4
         static let rowSpacing: CGFloat = 2
+        static let topPadding: CGFloat = 12
+        static let topCornerRadius: CGFloat = 28
     }
 
     /// Геометрические параметры полноразмерной панели эмодзи на iPad.
@@ -660,6 +692,15 @@ private struct MyEmojiKeyboard: View {
 
     private let isPadKeyboard: Bool
     private let services: KeyboardServices
+
+    /// После последнего ряда оставляем такой же отступ, как между рядами.
+    static var compactHeight: CGFloat {
+        let rowHeight = CompactMetrics.emojiItemHeight + CompactMetrics.rowSpacing
+
+        return CompactMetrics.topPadding
+            + CGFloat(CompactMetrics.rowCount) * rowHeight
+            + CompactMetrics.bottomBarHeight
+    }
 
     @State private var selectedCategory: EmojiCategory = .smileysAndPeople
 
@@ -716,8 +757,9 @@ private extension MyEmojiKeyboard {
         )
     }
 
+    @ViewBuilder
     var compactEmojiGrid: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        let grid = ScrollView(.horizontal, showsIndicators: false) {
             LazyHGrid(
                 rows: compactEmojiRows,
                 spacing: CompactMetrics.rowSpacing
@@ -732,6 +774,23 @@ private extension MyEmojiKeyboard {
                 }
             }
             .padding(.horizontal, CompactMetrics.horizontalPadding)
+        }
+        .withoutEmojiGridTopBlur()
+        .padding(.top, CompactMetrics.topPadding)
+        .padding(.bottom, CompactMetrics.rowSpacing)
+
+        // Скругляем видимую область вместе с верхним отступом, чтобы при
+        // прокрутке граница оставалась на месте и не задевала нижний ряд.
+        if #available(iOS 26.0, *) {
+            grid.clipShape(
+                .rect(
+                    topLeadingRadius: CompactMetrics.topCornerRadius,
+                    topTrailingRadius: CompactMetrics.topCornerRadius,
+                    style: .continuous
+                )
+            )
+        } else {
+            grid
         }
     }
 
@@ -849,6 +908,7 @@ private extension MyEmojiKeyboard {
                 .padding(.top, PadMetrics.topPadding)
                 .id(selectedCategory)
             }
+            .withoutEmojiGridTopBlur()
         }
     }
 
